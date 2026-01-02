@@ -1,0 +1,766 @@
+/* ============================================================
+   GLOBAL BASE
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+               "Helvetica Neue", Arial, sans-serif;
+  background: #f2f2f7;
+  color: #111;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ============================================================
+   VIEW HANDLING
+   ============================================================ */
+
+.view {
+  display: none;
+}
+
+.view-active {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   APP HEADER + MAIN
+   ============================================================ */
+
+.app-header {
+  padding: 16px 16px 8px 16px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+}
+
+.app-main {
+  padding-bottom: 16px;
+}
+
+/* Center all tool view titles */
+.view h2 {
+  text-align: center;
+  margin-top: -8px;   /* optional: pulled up slightly to reduce gap */
+  margin-bottom: 18px;
+}
+
+
+/* ============================================================
+   MENU (iOS grouped style)
+   ============================================================ */
+
+.menu-section {
+  margin-top: 24px;
+}
+
+.menu-title {
+  color: #6d6d72;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 16px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.menu-group {
+  background: #fff;
+  margin: 0 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #dcdcdc;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  background: #fff;
+  border: none;
+  border-bottom: 1px solid #e5e5ea;
+  font-size: 17px;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background: #e9e9ee;
+}
+
+.menu-arrow {
+  float: right;
+  color: #c7c7cc;
+  font-size: 18px;
+}
+
+/* ============================================================
+   GENERIC TOOL VIEW LAYOUT
+   ============================================================ */
+
+.tool-container {
+  padding: 12px 16px 24px 16px;
+}
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.tool-header h2 {
+  font-size: 24px;
+  margin-left: 8px;
+}
+
+/* Back button ("◁ Menu") */
+.view-back {
+  display: inline-flex;
+  align-items: center;
+  color: #0a84ff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.view-back span {
+  font-size: 20px;
+  margin-right: 4px;
+}
+
+.view-back:active {
+  opacity: 0.6;
+}
+
+/* Card / Form container */
+.form-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.form-section {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+/* Buttons */
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Primary, secondary, danger */
+.primary {
+  background: #0a84ff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 16px;
+}
+
+.primary:active {
+  background: #006be0;
+}
+
+.secondary {
+  background: #d1d1d6;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 16px;
+}
+
+.secondary:active {
+  background: #bcbcbe;
+}
+
+.danger {
+  background: #ff3b30;
+  color: #fff;
+}
+
+
+/* ============================================================
+   360° Calculator – vertical layout (harmonized with TimeCalc)
+   ============================================================ */
+
+.c360-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin: 0 auto;
+}
+
+.c360-input {
+  width: 120px;
+  padding: 10px;
+  font-size: 28px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+}
+
+.c360-op-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.c360-op-btn {
+  width: 60px;
+  height: 42px;
+  border-radius: 10px;
+  border: none;
+  background: #e6e6eb;
+  font-size: 26px;
+}
+
+.c360-op-btn.active {
+  background: #0a84ff;
+  color: white;
+}
+
+.c360-eq-btn {
+  margin-top: 4px;
+  width: 160px;
+  height: 52px;
+  font-size: 26px;
+  border-radius: 10px;
+  background: #0a84ff;
+  color: white;
+  border: none;
+}
+
+.c360-result {
+  margin-top: 4px;
+  font-size: 32px;
+  font-weight: 700;
+  background: #f1f1f3;
+  padding: 8px 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.c360-compass-wrapper {
+  width: 200px;
+  height: 200px;
+  margin-top: 10px;
+}
+
+
+/* ============================================================
+   Segmented Controls (E/W, +/-)
+   ============================================================ */
+
+.segmented {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  min-width: 70px;
+}
+
+.seg-btn {
+  flex: 1;
+  padding: 10px 0;
+  text-align: center;
+  border-radius: 8px;
+  background: #e6e6eb;
+  color: #333;
+  font-size: 16px;
+  border: 1px solid #c8c7cc;
+  user-select: none;
+}
+
+.seg-btn.active {
+  background: #0a84ff;
+  color: #fff;
+  border-color: #0a84ff;
+}
+
+.seg-btn:active {
+  opacity: 0.6;
+}
+
+/* ============================================================
+   COURSE CALCULATOR — 3 COLUMN TABLE LAYOUT
+   ============================================================ */
+
+.cc-table-row {
+  display: grid;
+  grid-template-columns: 90px 80px 90px;  /* label / controls / value */
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Label column */
+.cc-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Adjustor column */
+.cc-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.cc-controls .segmented {
+  display: flex;
+  gap: 6px;
+}
+
+.seg-btn {
+  flex: 1;
+  padding: 8px 0;
+  text-align: center;
+  border-radius: 8px;
+  background: #e6e6eb;
+  border: 1px solid #c8c7cc;
+  user-select: none;
+  font-size: 14px;
+}
+
+.seg-btn.active {
+  background: #0a84ff;
+  color: #fff;
+  border-color: #0a84ff;
+}
+
+/* Value column */
+.cc-value {
+  width: 90px;
+  padding: 8px 0;
+  text-align: center;
+  font-size: 20px;
+  background: #fafafa;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  user-select: none;
+}
+
+/* ============================================================
+   Center the CourseCalc table
+   ============================================================ */
+
+.cc-table {
+  margin: 0 auto;          /* centers horizontally */
+  width: fit-content;      /* width = width of its content */
+  max-width: 100%;         /* prevent overflow */
+  padding: 0 10px;         /* a little side padding */
+}
+
+
+/* ============================================================
+   Time Calculator (HH:MM) layout
+   ============================================================ */
+
+.timecalc-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin: 0 auto;
+}
+
+.time-pair {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.time-input {
+  width: 70px;
+  padding: 10px;
+  text-align: center;
+  font-size: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.time-operator-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.time-op-btn {
+  width: 60px;
+  height: 42px;
+  font-size: 26px;
+  border-radius: 10px;
+  border: none;
+  background: #e6e6eb;
+}
+
+.time-op-btn.active {
+  background: #0a84ff;
+  color: white;
+}
+
+.time-eq-btn {
+  margin-top: 4px;
+  width: 160px;
+  height: 52px;
+  font-size: 26px;
+  border-radius: 10px;
+  background: #0a84ff;
+  color: white;
+  border: none;
+}
+
+.time-result {
+  margin-top: 10px;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 16px;
+  background: #f1f1f3;
+  border-radius: 12px;
+}
+
+
+
+/* TimeCalc: center the triple DD:HH:MM input row */
+.tc-time-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+
+
+/* ============================================================
+   DST Calculator — Table Layout (Centered)
+   ============================================================ */
+
+.dst-table {
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 10px;
+}
+
+.dst-row {
+  display: grid;
+  grid-template-columns: 90px 120px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dst-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+  text-align: left;
+}
+
+.dst-input {
+  width: 120px;
+  padding: 10px;
+  font-size: 20px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+}
+
+.dst-input-small {
+  width: 55px;
+  padding: 10px;
+  font-size: 20px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+}
+
+.dst-time-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dst-hhmm-label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* ============================================================
+   DST section headings (Distance / Speed / Time)
+   ============================================================ */
+
+.dst-section-title {
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6d6d72;
+}
+
+/* First section a bit closer to top */
+.dst-section-title.first {
+  margin-top: 8px;
+}
+
+/* ============================================================
+   Time interpolation results
+   ============================================================ */
+.ti-result {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #007aff;
+}
+
+.ti-error {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 16px;
+  color: red;
+}
+
+/* Time Interpolation – center the DIFFS block */
+.ti-diff-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* center horizontally */
+  width: 100%;
+  margin-top: 4px;
+}
+
+.ti-diff-block .dst-row {
+  width: auto;               /* allow natural width */
+  justify-content: center;   /* center row contents */
+}
+
+.ti-diff-block .dst-label {
+  width: auto;               /* no fixed left-column width */
+  margin-right: 10px;
+}
+
+.ti-diff-block .dst-time-row {
+  justify-content: center;
+  width: auto;
+}
+
+/* ===========================
+   Tidal Ladder
+   =========================== */
+
+.ladder-output {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.ladder-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.ladder-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 18px;
+}
+
+.ladder-time {
+    width: 80px;
+}
+
+.ladder-offset {
+    width: 40px;
+    color: #666;
+}
+
+.ladder-hw {
+    color: #007aff;
+    font-weight: 600;
+}
+
+/* ===========================
+   Rule of 12
+   =========================== */
+
+.rule12-card { padding-bottom: 20px; }
+
+.rule12-header,
+.rule12-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    text-align: center;
+    padding: 6px 0;
+}
+
+.rule12-header {
+    font-weight: bold;
+    color: #666;
+}
+
+.rule12-row:nth-child(even) {
+    background: #f8f8fc;
+}
+
+.r12-offset { color: #808080; }
+.r12-time   { color: black; }
+.r12-hot    { color: #007aff; font-weight: 600; }
+.r12-wd     { color: #444; }
+
+/* ============================
+   Rule of 12 — input alignment
+   ============================ */
+.center-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.dst-input-time {
+    width: 55px;
+    padding: 10px;
+    text-align: center;
+    font-size: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+}
+
+.time-sep {
+    font-size: 22px;
+    padding-top: 8px;
+    color: #777;
+}
+
+/* ============================
+   Rule of 12 — table alignment
+   ============================ */
+
+/* Wrapper zentriert die gesamte Tabelle */
+.rule12-table-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.rule12-table {
+    margin-top: 16px;
+}
+
+/* Grid-basierter Look wie vorher */
+.rule12-header,
+.rule12-row {
+    display: grid;
+    grid-template-columns: 60px 90px 70px 70px; /* fixed widths */
+    text-align: center;
+    align-items: center;
+}
+
+.rule12-header {
+    font-weight: bold;
+    color: #666;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+}
+
+.rule12-row:nth-child(even) {
+    background: #f8f8fc;
+}
+
+/* Zellen */
+.r12-offset {
+    font-family: monospace;    /* prevents width jumping */
+    font-size: 17px;
+    color: #808080;
+}
+
+.r12-time {
+    font-size: 17px;
+    color: #000;
+}
+
+.r12-hot {
+    font-size: 17px;
+    font-weight: 600;
+    color: #007aff;
+}
+
+.r12-wd {
+    font-size: 17px;
+    color: #444;
+}
+
+/* HW-Zeile hervorheben */
+.hw-row .r12-offset,
+.hw-row .r12-time,
+.hw-row .r12-hot,
+.hw-row .r12-wd {
+    font-weight: 700;
+    color: #007aff;
+}
+
+/* ============================
+   Safari/macOS number spinner fix
+   ============================ */
+
+.dst-input-time::-webkit-inner-spin-button,
+.dst-input-time::-webkit-outer-spin-button {
+    margin: 0;
+    opacity: 0;          /* hide spinner but keep numeric behaviour */
+}
+
+.dst-input-time {
+    padding-right: 6px !important;
+}

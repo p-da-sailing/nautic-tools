@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f2f7" />
+  <title>Nautic Calculator</title>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- iOS PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       MAIN MENU VIEW
+       ========================================================= -->
+  <section id="view-menu" class="view view-active">
+    <header class="app-header">
+      <h1>Nautical Tools</h1>
+    </header>
+
+    <main class="app-main">
+
+      <!-- GROUP: Navigation -->
+      <section class="menu-section">
+        <div class="menu-title">Navigation</div>
+        <div class="menu-group">
+          <button class="menu-item" onclick="showView('coursecalc')">
+            Course Calculator <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" onclick="showView('360calc')">
+            360° Calculator <span class="menu-arrow">›</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GROUP: Time & Distance -->
+      <section class="menu-section">
+        <div class="menu-title">Time &amp; Distance</div>
+        <div class="menu-group">
+          <button class="menu-item" onclick="showView('timecalc')">
+            Time Calculator <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" onclick="showView('dst')">
+            Distance / Speed / Time <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" onclick="showView('rule3')">
+            Rule of 3 <span class="menu-arrow">›</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GROUP: Tides -->
+      <section class="menu-section">
+        <div class="menu-title">Tides</div>
+        <div class="menu-group">
+          <button class="menu-item" onclick="showView('timeinterpolation')">
+            Time Interpolation <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" onclick="showView('tideinterpolation')">
+            Tide Interpolation <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" onclick="showView('streamrate')">
+            Tidal Stream Rate <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" onclick="showView('tidalladder')">
+            Tidal Ladder <span class="menu-arrow">›</span>
+          </button>
+          <button class="menu-item" onclick="showView('rule12')">
+            Rule of 12 <span class="menu-arrow">›</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </section>
+
+  <!-- =========================================================
+       TOOL SECTIONS 
+       ========================================================= -->
+  <section id="view-coursecalc" class="view hidden"></section>
+  <section id="view-360calc" class="view hidden"></section>
+  <section id="view-timecalc" class="view hidden"></section>
+  <section id="view-dst" class="view hidden"></section>
+  <section id="view-rule3" class="view hidden"></section>
+  <section id="view-timeinterpolation" class="view hidden"></section>
+  <section id="view-tideinterpolation" class="view hidden"></section>
+  <section id="view-tidalladder" class="view hidden"></section>
+  <section id="view-streamrate" class="view hidden"></section>
+  <section id="view-rule12" class="view hidden"></section>
+
+  <!-- =========================================================
+       SCRIPTS (core → views)
+       ========================================================= -->
+  <script src="js/utils.js"></script>
+  <script src="js/view_mainmenu.js"></script>
+
+  <!-- Navigation -->
+  <script src="js/view_coursecalc.js"></script>
+  <script src="js/view_360calc.js"></script>     
+
+  <!-- Time & Distance -->
+  <script src="js/view_timecalc.js"></script>
+  <script src="js/view_dst.js"></script>
+  <script src="js/view_rule3.js"></script>       
+
+  <!-- Tides  -->
+  <script src="js/view_timeinterpolation.js"></script>   
+  <script src="js/view_tideinterpolation.js"></script>
+  <script src="js/view_streamrate.js"></script>
+  <script src="js/view_tidalladder.js"></script>
+  <script src="js/view_rule12.js"></script>
+  
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initAllViews();
+      showView("menu");
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("service-worker.js");
+      }
+    });
+  </script>
+
+</body>
+</html>
